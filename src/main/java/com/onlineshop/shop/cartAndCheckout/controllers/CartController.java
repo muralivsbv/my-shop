@@ -17,9 +17,9 @@ public class CartController {
     private final ICartService cartService;
 
     @GetMapping("/{cartId}/my-cart")
-    public ResponseEntity<ApiResponse> getCart(@PathVariable Long cartId) {
+    public ResponseEntity<ApiResponse> getCartById(@PathVariable Long cartId) {
         try {
-            Cart cart = cartService.getCart(cartId);
+            Cart cart = cartService.getCartById(cartId);
             return ResponseEntity.ok().body(new ApiResponse("Success", cart));
         } catch (ResourceNotFoundException e) {
             return ResponseEntity.status(404).body(new ApiResponse(e.getMessage(), null));

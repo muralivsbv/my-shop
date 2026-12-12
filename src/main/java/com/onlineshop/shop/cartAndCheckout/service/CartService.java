@@ -21,7 +21,7 @@ public class CartService implements ICartService {
     private final AtomicLong cartIdGenerator = new AtomicLong(0);
 
     @Override
-    public Cart getCart(Long cartId) {
+    public Cart getCartById(Long cartId) {
         Cart cart = cartRepository.findById(cartId)
                 .orElseThrow(()->new ResourceNotFoundException("Cart not found"));
         BigDecimal totalAmount = cart.getTotalAmount();
@@ -32,7 +32,7 @@ public class CartService implements ICartService {
     @Transactional
     @Override
     public void clearCart(Long cartId) {
-        Cart cart = getCart(cartId);
+        Cart cart = getCartById(cartId);
         cartItemRepository.deleteAllByCartId(cartId);
         cart.getCartItems().clear();
         cartRepository.deleteById(cartId);
@@ -40,7 +40,7 @@ public class CartService implements ICartService {
 
     @Override
     public BigDecimal getTotalPrice(Long cartId) {
-        Cart cart = getCart(cartId);
+        Cart cart = getCartById(cartId);
         return cart.getTotalAmount();
     }
 

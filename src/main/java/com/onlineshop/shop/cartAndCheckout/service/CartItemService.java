@@ -29,7 +29,7 @@ public class CartItemService implements ICartItemService {
         // 4. If it exists, update the quantity
         // 5. If it doesn't exist, add the product to the cart
         System.out.println("Adding item to cart " + productId + quantity);
-        Cart cart = cartService.getCart(cartId);
+        Cart cart = cartService.getCartById(cartId);
         Product product = productService.getProductById(productId);
         CartItem cartItem = cart.getCartItems()
                 .stream()
@@ -59,7 +59,7 @@ public class CartItemService implements ICartItemService {
         // 4. If it exists, remove the product from the cart
         // 5. If it doesn't exist, throw an exception
 
-        Cart cart = cartService.getCart(cartId);
+        Cart cart = cartService.getCartById(cartId);
         Product product = productService.getProductById(productId);
         CartItem cartItem = getCartItem(cartId, productId);
         cart.removeItem(cartItem);
@@ -75,7 +75,7 @@ public class CartItemService implements ICartItemService {
         // 4. If it exists, update the quantity
         // 5. If it doesn't exist, throw an exception
 
-        Cart cart = cartService.getCart(cartId);
+        Cart cart = cartService.getCartById(cartId);
         Product product = productService.getProductById(productId);
         cart.getCartItems()
                 .stream()
@@ -93,7 +93,7 @@ public class CartItemService implements ICartItemService {
 
     @Override
     public CartItem getCartItem(Long cartId, Long productId) {
-        Cart cart = cartService.getCart(cartId);
+        Cart cart = cartService.getCartById(cartId);
         return cart.getCartItems()
                 .stream()
                 .filter(item -> item.getProduct().getId().equals(productId))
